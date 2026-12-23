@@ -1,0 +1,35 @@
+/* Swastya member app: colours, motion and resets shared by every screen */
+:root,.lk-peacock{--ink:#0b2a2c;--mut:#48666a;--rule:#dbe8e4;--paper:#fff;--wash:#eef7f4;--teal:#0b7f7a;--onteal:#fff;--deep:#053438;--lagoon:#19b5a5;--mint:#c4eee2;--mintink:#07383b;--sun:#ffb323;--sunwash:#fff0cf;--sunink:#6b4200;--coral:#ee6237;--coralwash:#ffe7dd;--coralink:#8f2d0e}
+.dawn{--stage:#c4eee2;--on:#07383b;--line:#0b7f7a;--dot:#07383b;--off:#6fb3a8;--offink:#07383b}
+.day{--stage:#0b7f7a;--on:#fff;--line:#dffff5;--dot:#fff;--off:#5db5ae;--offink:#05292c}
+.dusk{--stage:#053438;--on:#eafbf6;--line:#7be8d4;--dot:#eafbf6;--off:#2f6f72;--offink:#fff}
+.lk-night{--ink:#e9f8f4;--mut:#9dbdbb;--rule:#1d3f43;--paper:#071d20;--wash:#0e2b2f;--teal:#5fe3cf;--onteal:#04262a;--deep:#021113;--lagoon:#5fe3cf;--mint:#134248;--mintink:#e9f8f4;--sunwash:#3a2b08;--sunink:#ffd483;--coralwash:#42190c;--coralink:#ffb59c}
+.lk-night .dawn,.lk-night .day,.lk-night .dusk{--offink:#fff}
+.lk-night .dawn{--stage:#0f4448;--on:#e9f8f4;--line:#8ff2df;--dot:#fff;--off:#3f7a7c}.lk-night .day{--stage:#0a3539;--on:#e9f8f4;--line:#7be8d4;--dot:#fff;--off:#356b6e}.lk-night .dusk{--stage:#021113;--on:#e9f8f4;--line:#5fe3cf;--dot:#fff;--off:#244d50}
+.lk-jamun{--ink:#2c0f2b;--mut:#6d5169;--rule:#eadfe8;--wash:#f8f1f7;--teal:#7a2471;--deep:#3a1038;--lagoon:#a7c93b;--mint:#e6f3b6;--mintink:#3a1038;--sun:#ff8a5c;--sunwash:#ffe6da;--sunink:#7a2c0c}
+.lk-jamun .dawn{--stage:#e6f3b6;--on:#3a1038;--line:#7a2471;--dot:#3a1038;--off:#a9b973}.lk-jamun .day{--stage:#7a2471;--on:#fff;--line:#ddf28b;--dot:#fff;--off:#b06aa7}.lk-jamun .dusk{--stage:#3a1038;--on:#fbeef9;--line:#c9e865;--dot:#fff;--off:#77506f}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.975)}button{transition:transform .12s}
+input{font:inherit;color:inherit}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3,p{margin:0;font-weight:inherit;font-size:inherit}
+.nobar{scrollbar-width:none}.nobar::-webkit-scrollbar{display:none}
+.ghost{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;touch-action:none}
+.ghost:focus-visible{opacity:1;background:transparent;outline:3px solid var(--sun)}.ghost:focus-visible::-webkit-slider-thumb{opacity:0}
+@keyframes drawon{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(60px)}to{transform:none}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes ping{0%{transform:scale(1);opacity:.75}100%{transform:scale(2.6);opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(.82)}50%{transform:scale(1)}}
+@keyframes drop{from{opacity:0;transform:translateY(-70px)}to{opacity:1;transform:none}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.t0{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scr{display:block;position:absolute;inset:0;width:100%;height:100%;animation:scr .32s ease-out}
+@keyframes swap{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+@keyframes bloom{0%{stroke:var(--sun);stroke-width:9}100%{stroke:var(--line);stroke-width:4}}
+@keyframes scr{from{opacity:.2;transform:scale(.985)}to{opacity:1;transform:none}}
+body{-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
